@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Movie Recommendation System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        
+        .search-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 15px;
+            font-size: 1.1em;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: transform 0.2s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(45deg, #5a6fd8, #6a4190);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: bold;
+        }
+        
+        .recommendations {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .movie-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .movie-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .movie-poster {
+            width: 80px;
+            height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .movie-info {
+            flex: 1;
+        }
+        
+        .movie-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .movie-details {
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+        
+        .similarity-score {
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .stats-section {
+            background: #e3f2fd;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner-border {
+            color: #667eea;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .genre-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .genre-btn {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .genre-btn:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .genre-btn.active {
+            background: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-container">
+            <!-- Header -->
+            <div class="header">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h1><i class="fas fa-film"></i> Movie Recommendation System</h1>
+                    <div class="user-info">
+                        <span id="welcome-message" class="text-muted me-3"></span>
+                        <button class="btn btn-outline-danger" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+                <p>Discover your next favorite movie using AI-powered recommendations</p>
+                <div class="mt-3">
+                    <a href="/admin" class="btn btn-outline-primary">
+                        <i class="fas fa-cogs"></i> Manage Movies
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Statistics Section -->
+            <div class="stats-section">
+                <h4><i class="fas fa-chart-bar"></i> Dataset Statistics</h4>
+                <div class="row" id="stats-container">
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" id="total-movies">-</div>
+                            <div class="stat-label">Total Movies</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" id="avg-rating">-</div>
+                            <div class="stat-label">Average Rating</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" id="year-range">-</div>
+                            <div class="stat-label">Year Range</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-item">
+                            <div class="stat-number" id="genres-count">-</div>
+                            <div class="stat-label">Genres</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Search Section -->
+            <div class="search-section">
+                <h4><i class="fas fa-search"></i> Find Movie Recommendations</h4>
+                <div class="row">
+                    <div class="col-md-8">
+                        <input type="text" class="form-control" id="movie-input" placeholder="Enter a movie name (e.g., The Dark Knight, Inception, Pulp Fiction)">
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" id="top-n">
+                            <option value="3">Top 3</option>
+                            <option value="5" selected>Top 5</option>
+                            <option value="10">Top 10</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-primary w-100" onclick="getRecommendations()">
+                            <i class="fas fa-magic"></i> Recommend
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Genre Buttons -->
+                <div class="genre-buttons">
+                    <span class="text-muted">Or browse by genre:</span>
+                    <a href="/genre/Drama" class="genre-btn">Drama</a>
+                    <a href="/genre/Action" class="genre-btn">Action</a>
+                    <a href="/genre/Sci-Fi" class="genre-btn">Sci-Fi</a>
+                    <a href="/genre/Crime" class="genre-btn">Crime</a>
+                    <a href="/genre/Comedy" class="genre-btn">Comedy</a>
+                    <a href="/genre/Thriller" class="genre-btn">Thriller</a>
+                </div>
+            </div>
+            
+            <!-- Results Section -->
+            <div id="results-container"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadStats();
+        });
+        
+        // Check if user is authenticated
+        function checkAuth() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+            const loginTime = localStorage.getItem('loginTime');
+            
+            if (isLoggedIn !== 'true' || !username || !loginTime) {
+                window.location.href = '/login';
+                return;
+            }
+            
+            // Check if login is still valid (24 hours)
+            const loginDate = new Date(loginTime);
+            const now = new Date();
+            const hoursDiff = (now - loginDate) / (1000 * 60 * 60);
+            
+            if (hoursDiff >= 24) {
+                // Clear expired login
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                localStorage.removeItem('loginTime');
+                window.location.href = '/login';
+                return;
+            }
+            
+            // Show welcome message
+            document.getElementById('welcome-message').textContent = `Welcome, ${username}!`;
+        }
+        
+        // Logout function
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('username');
+            localStorage.removeItem('loginTime');
+            window.location.href = '/login';
+        }
+        
+        // Load dataset statistics
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                document.getElementById('total-movies').textContent = stats.total_movies;
+                document.getElementById('avg-rating').textContent = stats.avg_rating;
+                document.getElementById('year-range').textContent = `${stats.year_range.min}-${stats.year_range.max}`;
+                document.getElementById('genres-count').textContent = Object.keys(stats.genres).length;
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+        
+        // Get movie recommendations
+        async function getRecommendations() {
+            const movieInput = document.getElementById('movie-input').value.trim();
+            const topN = document.getElementById('top-n').value;
+            
+            if (!movieInput) {
+                showError('Please enter a movie name');
+                return;
+            }
+            
+            showLoading();
+            
+            try {
+                const response = await fetch('/api/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        movie_title: movieInput,
+                        top_n: parseInt(topN)
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showRecommendations(data);
+                } else {
+                    showError(data.error);
+                }
+            } catch (error) {
+                showError('Error fetching recommendations: ' + error.message);
+            }
+        }
+        
+        // Get genre recommendations
+        async function getGenreRecommendations(genre) {
+            const topN = document.getElementById('top-n').value;
+            
+            // Update active button
+            document.querySelectorAll('.genre-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            showLoading();
+            
+            try {
+                const response = await fetch(`/api/genre/${genre}?top_n=${topN}`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showGenreRecommendations(data);
+                } else {
+                    showError(data.error);
+                }
+            } catch (error) {
+                showError('Error fetching genre recommendations: ' + error.message);
+            }
+        }
+        
+        // Show loading spinner
+        function showLoading() {
+            const container = document.getElementById('results-container');
+            container.innerHTML = `
+                <div class="loading">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3">Finding the perfect recommendations for you...</p>
+                </div>
+            `;
+        }
+        
+        // Show movie recommendations
+        function showRecommendations(data) {
+            const container = document.getElementById('results-container');
+            
+            let html = `
+                <div class="recommendations">
+                    <h4><i class="fas fa-star"></i> Recommendations for "${data.input_movie}"</h4>
+                    <p class="text-muted">Based on genre, director, and content similarity</p>
+            `;
+            
+            data.recommendations.forEach(movie => {
+                html += `
+                    <div class="movie-card">
+                        <img src="${movie.poster_url}" alt="${movie.title}" class="movie-poster" onerror="this.src='https://via.placeholder.com/200x300/2c3e50/ffffff?text=Movie+Poster'">
+                        <div class="movie-info">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <div class="movie-title">${movie.rank}. ${movie.title} (${movie.year})</div>
+                                    <div class="movie-details">
+                                        <i class="fas fa-tag"></i> ${movie.genre} | 
+                                        <i class="fas fa-star"></i> ${movie.rating} | 
+                                        <i class="fas fa-user"></i> ${movie.director}
+                                    </div>
+                                </div>
+                                <span class="similarity-score">${movie.similarity_score}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        // Show genre recommendations
+        function showGenreRecommendations(data) {
+            const container = document.getElementById('results-container');
+            
+            let html = `
+                <div class="recommendations">
+                    <h4><i class="fas fa-tags"></i> Top ${data.recommendations.length} ${data.genre} Movies</h4>
+                    <p class="text-muted">Sorted by rating</p>
+            `;
+            
+            data.recommendations.forEach(movie => {
+                html += `
+                    <div class="movie-card">
+                        <img src="${movie.poster_url}" alt="${movie.title}" class="movie-poster" onerror="this.src='https://via.placeholder.com/200x300/2c3e50/ffffff?text=Movie+Poster'">
+                        <div class="movie-info">
+                            <div class="movie-title">${movie.rank}. ${movie.title} (${movie.year})</div>
+                            <div class="movie-details">
+                                <i class="fas fa-star"></i> ${movie.rating} | 
+                                <i class="fas fa-user"></i> ${movie.director}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+        
+        // Show error message
+        function showError(message) {
+            const container = document.getElementById('results-container');
+            container.innerHTML = `
+                <div class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i> ${message}
+                </div>
+            `;
+        }
+        
+        // Allow Enter key to trigger search
+        document.getElementById('movie-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                getRecommendations();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+movie_id,title,genre,rating,release_year,director
+1,The Shawshank Redemption,Drama,9.3,1994,Frank Darabont
+2,The Godfather,Crime,9.2,1972,Francis Ford Coppola
+3,The Dark Knight,Action,9.0,2008,Christopher Nolan
+4,The Godfather Part II,Crime,9.0,1974,Francis Ford Coppola
+5,12 Angry Men,Drama,8.9,1957,Sidney Lumet
+6,Schindler's List,Drama,8.9,1993,Steven Spielberg
+7,The Lord of the Rings: The Return of the King,Fantasy,8.9,2003,Peter Jackson
+8,Pulp Fiction,Crime,8.9,1994,Quentin Tarantino
+9,The Lord of the Rings: The Fellowship of the Ring,Fantasy,8.8,2001,Peter Jackson
+10,The Good the Bad and the Ugly,Western,8.8,1966,Sergio Leone
+11,Forrest Gump,Drama,8.8,1994,Robert Zemeckis
+12,Fight Club,Drama,8.8,1999,David Fincher
+13,The Lord of the Rings: The Two Towers,Fantasy,8.7,2002,Peter Jackson
+14,Inception,Sci-Fi,8.7,2010,Christopher Nolan
+15,Star Wars: Episode V - The Empire Strikes Back,Sci-Fi,8.7,1980,Irvin Kershner
+16,The Matrix,Sci-Fi,8.7,1999,The Wachowskis
+17,Goodfellas,Crime,8.7,1990,Martin Scorsese
+18,One Flew Over the Cuckoo's Nest,Drama,8.7,1975,Milos Forman
+19,Seven,Crime,8.6,1995,David Fincher
+20,Seven Samurai,Action,8.6,1954,Akira Kurosawa
+21,The Silence of the Lambs,Thriller,8.6,1991,Jonathan Demme
+22,It's a Wonderful Life,Drama,8.6,1946,Frank Capra
+23,City of God,Crime,8.6,2002,Fernando Meirelles
+24,Saving Private Ryan,War,8.6,1998,Steven Spielberg
+25,The Green Mile,Drama,8.6,1999,Frank Darabont
+26,Life Is Beautiful,Drama,8.6,1997,Roberto Benigni
+27,Interstellar,Sci-Fi,8.6,2014,Christopher Nolan
+28,The Usual Suspects,Crime,8.5,1995,Bryan Singer
+29,Leon: The Professional,Action,8.5,1994,Luc Besson
+30,Spirited Away,Animation,8.5,2001,Hayao Miyazaki
+31,The Lion King,Animation,8.5,1994,Roger Allers
+32,American History X,Drama,8.5,1998,Tony Kaye
+33,The Departed,Crime,8.5,2006,Martin Scorsese
+34,Terminator 2: Judgment Day,Action,8.5,1991,James Cameron
+35,Back to the Future,Comedy,8.5,1985,Robert Zemeckis
+36,Psycho,Thriller,8.5,1960,Alfred Hitchcock
+37,The Pianist,Drama,8.5,2002,Roman Polanski
+38,Gladiator,Action,8.5,2000,Ridley Scott
+39,The Prestige,Thriller,8.5,2006,Christopher Nolan
+40,Casablanca,Romance,8.5,1942,Michael Curtiz
+41,Goat,Comedy,7.0,2024,kavi
+42,Warrior,Drama,5.0,2022,lokesh
